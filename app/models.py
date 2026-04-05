@@ -10,6 +10,7 @@ class User(db.Model):
     email = db.Column(db.String(128), unique = True, nullable = False)
     password_hash = db.Column(db.String(512), nullable = False)
     create_at = db.Column(db.DateTime, default = datetime.utcnow)
+    avatar = db.Column(db.String(256), nullable = True)
 
     def set_password(self, password):
         """将密码加密保存"""
@@ -35,6 +36,8 @@ class Article(db.Model):
     #建立作者关系，方便通过文章获取作者信息
     author = db.relationship('User', backref = db.backref("articles", lazy = True))
 
+    image = db.Column(db.String(256), nullable = True)
+
     def __repr__(self):
         return f"<Article {self.title}>"
     
@@ -49,6 +52,8 @@ class Comment(db.Model):
 
     author = db.relationship('User', backref = db.backref("comments", lazy = True))
     article = db.relationship('Article', backref = db.backref('comments', lazy = True))
+
+    image = db.Column(db.String(256), nullable = True)
 
 #点赞系统
 class Like(db.Model):

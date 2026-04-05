@@ -7,7 +7,19 @@
         </div>
       </template>
       <div class="profile-info">
-        <el-avatar :size="80" :src="avatarUrl" class="profile-avatar"></el-avatar>
+        <div class="avatar-container">
+          <el-avatar :size="80" :src="avatarUrl" class="profile-avatar"></el-avatar>
+          <input 
+            type="file" 
+            ref="fileInput" 
+            class="avatar-upload-input" 
+            accept="image/*" 
+            @change="handleAvatarUpload"
+          />
+          <el-button type="primary" size="small" @click="$refs.fileInput.click()" class="avatar-upload-btn">
+            上传头像
+          </el-button>
+        </div>
         <div class="user-info">
           <h3 class="username">{{ user.username }}</h3>
           <p class="email">{{ user.email }}</p>
@@ -27,6 +39,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '../store/auth'
 import api from '../services/api'
+import { ElMessage } from 'element-plus'
 
 const authStore = useAuthStore()
 const user = computed(() => authStore.user)
@@ -35,13 +48,44 @@ const commentCount = ref(0)
 const likeCount = ref(0)
 
 const avatarUrl = computed(() => {
-  // 生成基于用户名的头像
+  // 如果用户有头像，使用用户上传的头像
+  if (user.value?.avatar) {
+    return `http://localhost:5000/uploads/${user.value.avatar}`
+  }
+  // 否则生成基于用户名的头像
   const username = user.value?.username || 'User'
   const colors = ['#409eff', '#67c23a', '#e6a23c', '#f56c6c', '#909399']
   const colorIndex = username.charCodeAt(0) % colors.length
   const color = colors[colorIndex]
   return `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=${color.replace('#', '')}&color=fff`
 })
+
+const handleAvatarUpload = async (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+
+  try {
+    const formData = new FormData()
+    formData.append('avatar', file)
+
+    const response = await api.post('/api/users/me/avatar', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    })
+
+    // 更新用户信息中的头像字段
+    authStore.user = {
+      ...authStore.user,
+      avatar: response.data.avatar
+    }
+
+    ElMessage.success('头像上传成功')
+  } catch (error) {
+    console.error('头像上传失败', error)
+    ElMessage.error('头像上传失败')
+  }
+}
 
 const fetchUserStats = async () => {
   try {
@@ -91,8 +135,24 @@ onMounted(() => {
   margin: 30px 0;
 }
 
-.profile-avatar {
+.avatar-container {
+  position: relative;
   margin-right: 30px;
+}
+
+.profile-avatar {
+  cursor: pointer;
+}
+
+.avatar-upload-input {
+  display: none;
+}
+
+.avatar-upload-btn {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .user-info h3 {

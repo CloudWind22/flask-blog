@@ -1,0 +1,107 @@
+[2026-04-04 23:37:36,656] INFO in logger: Logger initialized
+[2026-04-04 23:38:30,200] INFO in logger: Logger initialized
+[2026-04-04 23:38:39,450] INFO in logger: Logger initialized
+[2026-04-04 23:39:19,634] INFO in logger: Logger initialized
+[2026-04-04 23:39:20,327] INFO in logger: Logger initialized
+[2026-04-04 23:39:51,536] INFO in routes: GET /api/users/me | IP: 127.0.0.1
+[2026-04-04 23:39:51,538] ERROR in routes: Unhandled Exception: Signature has expired
+[2026-04-04 23:39:51,541] ERROR in routes: Traceback (most recent call last):
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\view_decorators.py", line 167, in decorator
+    verify_jwt_in_request(
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\view_decorators.py", line 94, in verify_jwt_in_request
+    jwt_data, jwt_header, jwt_location = _decode_jwt_from_request(
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\view_decorators.py", line 340, in _decode_jwt_from_request
+    decoded_token = decode_token(encoded_token, csrf_token)
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\utils.py", line 128, in decode_token
+    return jwt_manager._decode_jwt_from_config(encoded_token, csrf_value, allow_expired)
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\jwt_manager.py", line 557, in _decode_jwt_from_config
+    return _decode_jwt(**kwargs, allow_expired=allow_expired)
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\tokens.py", line 96, in _decode_jwt
+    decoded_token = jwt.decode(
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\jwt\api_jwt.py", line 365, in decode
+    decoded = self.decode_complete(
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\jwt\api_jwt.py", line 272, in decode_complete
+    self._validate_claims(
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\jwt\api_jwt.py", line 405, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\jwt\api_jwt.py", line 508, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+
+[2026-04-04 23:40:02,818] INFO in routes: POST /api/sessions | IP: 127.0.0.1
+[2026-04-04 23:40:02,954] INFO in routes: User login success, 1
+[2026-04-04 23:40:03,314] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:40:23,722] INFO in routes: POST /api/users/me/avatar | IP: 127.0.0.1
+[2026-04-04 23:40:23,724] ERROR in routes: Unhandled Exception: 'str' object is not callable
+[2026-04-04 23:40:23,725] ERROR in routes: Traceback (most recent call last):
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "D:\flask\test\app\routes.py", line 131, in upload_avatar
+    unique_filename = f"{uuid.uuid4().hex()}_{filename}" #±‹√‚÷ÿ√˚
+TypeError: 'str' object is not callable
+
+[2026-04-04 23:41:23,536] INFO in logger: Logger initialized
+[2026-04-04 23:41:27,247] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:41:34,735] INFO in routes: POST /api/users/me/avatar | IP: 127.0.0.1
+[2026-04-04 23:41:34,738] ERROR in routes: Unhandled Exception: [Errno 2] No such file or directory: 'D:\\flask\\test\\uploads\\87696e5d3ec442b0baf75ebdf628cc5c_20210713105134_29e74.jpg'
+[2026-04-04 23:41:34,740] ERROR in routes: Traceback (most recent call last):
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "D:\flask\test\app\routes.py", line 131, in upload_avatar
+    file.save(os.path.join(Config.UPLOAD_FOLDER, unique_filename))
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\werkzeug\datastructures\file_storage.py", line 129, in save
+    dst = open(dst, "wb")
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\flask\\test\\uploads\\87696e5d3ec442b0baf75ebdf628cc5c_20210713105134_29e74.jpg'
+
+[2026-04-04 23:43:00,827] INFO in routes: GET /api/users/me | IP: 127.0.0.1
+[2026-04-04 23:43:02,691] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:43:15,485] INFO in routes: POST /api/users/me/avatar | IP: 127.0.0.1
+[2026-04-04 23:43:27,236] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:43:28,929] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:44:04,793] INFO in routes: POST /api/articles/4/comments | IP: 127.0.0.1
+[2026-04-04 23:44:04,794] INFO in routes: User 1 tring to comment article 4
+[2026-04-04 23:44:04,800] INFO in routes: User 1 commented article 4
+[2026-04-04 23:44:04,818] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:48:03,080] INFO in logger: Logger initialized
+[2026-04-04 23:48:17,440] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:48:57,648] INFO in routes: POST /api/sessions | IP: 127.0.0.1
+[2026-04-04 23:48:57,773] INFO in routes: User login success, 3
+[2026-04-04 23:48:58,099] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:49:01,201] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:50:28,893] INFO in routes: POST /api/users/me/avatar | IP: 127.0.0.1
+[2026-04-04 23:50:32,612] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:51:28,204] INFO in logger: Logger initialized
+[2026-04-04 23:51:33,984] INFO in routes: GET /api/users/me | IP: 127.0.0.1
+[2026-04-04 23:51:34,015] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:51:34,027] ERROR in routes: Unhandled Exception: 'User' object has no attribute 'avartar'
+[2026-04-04 23:51:34,029] ERROR in routes: Traceback (most recent call last):
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "D:\anaconda\anacondas\envs\flask\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "D:\flask\test\app\routes.py", line 245, in get_article
+    "author_avatar": article.author.avartar,
+AttributeError: 'User' object has no attribute 'avartar'
+
+[2026-04-04 23:52:01,336] INFO in logger: Logger initialized
+[2026-04-04 23:52:14,117] INFO in routes: GET /api/users/me | IP: 127.0.0.1
+[2026-04-04 23:52:23,968] INFO in routes: POST /api/sessions | IP: 127.0.0.1
+[2026-04-04 23:52:24,094] INFO in routes: User login success, 1
+[2026-04-04 23:52:24,431] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:52:26,327] INFO in routes: GET /api/articles/4 | IP: 127.0.0.1
+[2026-04-04 23:52:30,887] INFO in routes: GET /api/articles | IP: 127.0.0.1
+[2026-04-04 23:52:32,301] INFO in routes: GET /api/articles/1 | IP: 127.0.0.1

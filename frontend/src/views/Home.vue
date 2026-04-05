@@ -26,7 +26,10 @@
               <h3 class="article-title">
                 <el-link type="primary" @click="goToArticle(article.id)">{{ article.title }}</el-link>
               </h3>
-              <span class="article-author">{{ article.author }}</span>
+              <div class="author-info">
+                <el-avatar :size="30" :src="getAuthorAvatar(article.author_avatar, article.author)"></el-avatar>
+                <span class="article-author">{{ article.author }}</span>
+              </div>
             </div>
           </template>
           <div class="article-content">{{ article.content.substring(0, 100) }}...</div>
@@ -142,6 +145,17 @@ const formatDate = (dateString) => {
   })
 }
 
+const getAuthorAvatar = (avatar, username) => {
+  if (avatar) {
+    return `http://localhost:5000/uploads/${avatar}`
+  }
+  // 生成基于用户名的默认头像
+  const colors = ['#409eff', '#67c23a', '#e6a23c', '#f56c6c', '#909399']
+  const colorIndex = username.charCodeAt(0) % colors.length
+  const color = colors[colorIndex]
+  return `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=${color.replace('#', '')}&color=fff`
+}
+
 onMounted(() => {
   fetchArticles()
 })
@@ -204,6 +218,12 @@ onMounted(() => {
 .article-title {
   margin: 0;
   font-size: 18px;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .article-author {
